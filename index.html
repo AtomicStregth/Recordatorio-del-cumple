@@ -198,6 +198,7 @@
       padding: min(9px, 1cqh) 14px;
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
       color: var(--goldtext);
       background: var(--paper);
       border: 1px solid rgba(201, 164, 92, .6);
@@ -225,7 +226,7 @@
   <div class="invitation">
   <main class="card">
     <button id="musica" type="button" aria-pressed="false"><span class="ico">♪</span><span
-        id="mlabel">Música</span></button>
+        id="mlabel">Velvet on the couch</span></button>
     <p class="script">¡No te olvides!</p>
     <h1 class="big">Mis 18</h1>
 
@@ -282,10 +283,15 @@
     (function () {
       var audio = document.getElementById('audio'), btn = document.getElementById('musica'), lab = document.getElementById('mlabel');
       audio.volume = 0.45;
-      function ui(on) { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on)); lab.textContent = on ? 'Pausar' : 'Música'; }
+      function ui(on) { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on)); }
       audio.addEventListener('play', function () { ui(true); });
       audio.addEventListener('pause', function () { ui(false); });
-      btn.addEventListener('click', function () { audio.paused ? audio.play() : audio.pause(); });
+      var NOMBRE = lab.textContent;
+      function fallo() { lab.textContent = 'No carga musica.mp3'; setTimeout(function () { lab.textContent = NOMBRE; }, 3500); }
+      btn.addEventListener('click', function () {
+        if (audio.error) { fallo(); return; }
+        if (audio.paused) { audio.play().catch(fallo); } else { audio.pause(); }
+      });
       function first(e) {
         document.removeEventListener('pointerdown', first); document.removeEventListener('keydown', first);
         if (!e.target.closest('#musica')) audio.play().catch(function () { });
