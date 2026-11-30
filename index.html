@@ -287,7 +287,7 @@
       audio.addEventListener('play', function () { ui(true); });
       audio.addEventListener('pause', function () { ui(false); });
       var NOMBRE = lab.textContent;
-      function fallo() { lab.textContent = 'No carga musica.mp3'; setTimeout(function () { lab.textContent = NOMBRE; }, 3500); }
+      function fallo() { lab.textContent = 'Velvet on the couch'; setTimeout(function () { lab.textContent = NOMBRE; }, 3500); }
       btn.addEventListener('click', function () {
         if (audio.error) { fallo(); return; }
         if (audio.paused) { audio.play().catch(fallo); } else { audio.pause(); }
