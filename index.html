@@ -110,8 +110,8 @@
 
     .big {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-weight: 600;
-      font-size: min(7.5rem, 12cqh);
+      font-weight: 500;
+      font-size: min(5.5rem, 9cqh, 16cqw);
       line-height: 1;
       margin: min(8px, 1cqh) 0 0;
       letter-spacing: -.02em
@@ -130,35 +130,49 @@
     }
 
     .rule {
-      width: 60px;
-      height: 1px;
+      width: 210px;
+      height: 2px;
       background: var(--gold);
       margin: min(24px, 1cqh) auto
     }
 
-    .cta {
+    .alias {
       align-self: center;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: .35em;
       cursor: pointer;
-      text-decoration: none;
-      font: 500 min(1.25rem, 4cqh, 6cqw) "Cormorant Garamond", serif;
-      letter-spacing: .06em;
-      color: #1a1405;
-      padding: min(14px, 1.5cqh) min(38px, 5cqw);
+      background: none;
       border: 0;
-      background: linear-gradient(135deg, var(--gold2), var(--gold) 55%, #a98339);
-      box-shadow: 0 6px 24px rgba(201, 164, 92, .25);
-      transition: transform .15s, box-shadow .15s;
+      padding: min(10px, 1.5cqh) 8px;
+      font: 500 min(1.5rem, 4.5cqh, 6.5cqw) "Cormorant Garamond", serif;
+      letter-spacing: .04em;
+      color: var(--ink);
     }
 
-    .cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 30px rgba(201, 164, 92, .4)
+    .alias svg {
+      width: .95em;
+      height: .95em;
+      color: var(--gold);
+      flex: none
     }
 
-    .cta:focus-visible {
+    .alias .i-ok,
+    .alias.ok .i-copy {
+      display: none
+    }
+
+    .alias.ok .i-ok {
+      display: block
+    }
+
+    .alias:focus-visible {
       outline: 2px solid var(--ink);
       outline-offset: 4px
+    }
+
+    .sub {
+      color: var(--gold)
     }
 
     .dress {
@@ -170,12 +184,6 @@
       margin-top: min(6px, 1cqh);
       font-size: min(1.25rem, 3.3cqh, 5cqw);
       line-height: 1.25
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-      .cta {
-        transition: none
-      }
     }
 
     #musica {
@@ -218,37 +226,39 @@
   <main class="card">
     <button id="musica" type="button" aria-pressed="false"><span class="ico">♪</span><span
         id="mlabel">Música</span></button>
-    <p class="script">¡No te olvides! Mi cumple es el</p>
-    <h1 class="big">11</h1>
+    <p class="script">¡No te olvides!</p>
+    <h1 class="big">Mis 18</h1>
 
-    <p class="hours" style="margin-top:0">Viernes 11 de diciembre de 2026</p>
-    <p class="hours">Desde las <b>18 h</b> hasta las <b>23 h</b></p>
-
-    <div class="rule"></div>
-
-    <p class="script dress">Recordá la vestimenta</p>
-    <p class="dresstext">CASUAL INFORMAL<br>¡Vení con lo que te sientas cómodo/a!</p>
+    <p class="hours">Viernes 11 de diciembre de 2026</p>
 
     <div class="rule"></div>
 
-    <p class="script dress">Lugar</p>
-    <p class="dresstext">Club Sueco de Buenos Aires,<br>Azopardo y Avenida Garay.</p>
+    <p class="dresstext">¡Vení con lo que te sientas <span class="sub">cómodo/a!</span></p>
 
     <div class="rule"></div>
 
-    <p class="dresstext">Si no sabés qué regalarme, podés darme algo por Mercado Pago:</p>
-    <button id="mp" class="cta" type="button">Copiar alias: david.frei.mp</button>
+    <p class="script dress"><span class="sub">Lugar</span></p>
+    <p class="dresstext">Club Sueco de Buenos Aires,<br><span class="sub">Azopardo 1548</span></p>
+
+    <div class="rule"></div>
+
+    <p class="dresstext">Si no sabés qué regalarme:</p>
+    <button id="mp" class="alias" type="button" aria-label="Copiar alias david.frei.mp">
+      <span>david.frei.mp</span>
+      <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 7.9 L5.5 5.7 Q10 2.6 11.6 7.5 L14.6 16.5 C15.4 19.8 19.6 19.4 19.6 15.6" stroke-width="2.7"/><path d="M18.2 15.8 L17.5 10.8 L22.6 8.4 L21 15.8 Z" fill="currentColor" stroke-width="1"/><circle cx="9.9" cy="10.8" r="1.4" fill="currentColor" stroke="none"/><circle cx="11.3" cy="14.6" r="1.4" fill="currentColor" stroke="none"/></svg>
+      <svg class="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </button>
   </main>
   </div>
 
   <script>
-    // Alias de Mercado Pago: se copia al portapapeles al tocar el botón
+    // Alias de Mercado Pago: se copia al portapapeles al tocar el alias o el icono
     (function () {
       var ALIAS = "david.frei.mp";
       var btn = document.getElementById("mp");
       function listo() {
-        btn.textContent = "¡Alias copiado!";
-        setTimeout(function () { btn.textContent = "Copiar alias: " + ALIAS; }, 2500);
+        btn.classList.add("ok");
+        setTimeout(function () { btn.classList.remove("ok"); }, 2000);
       }
       function fallback() {
         var t = document.createElement("textarea");
